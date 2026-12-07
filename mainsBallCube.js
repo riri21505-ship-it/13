@@ -20,6 +20,11 @@ const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
+// 編集可能なオブジェクトを管理
+const editableObjects = [];
+
+
+
 // ==============================
 // OrbitControls
 // ==============================
@@ -158,6 +163,200 @@ RailGroup.add(sleepersGroup);
 
 // シーンに追加
 scene.add(RailGroup);
+
+
+// ==============================
+// 山と丘の作成
+// ==============================
+
+// Hill material
+const hillMaterial = new THREE.MeshStandardMaterial({
+    color: 0x6b9b58,
+    roughness: 1
+});
+
+// Hill 1
+const hill1Geometry = new THREE.SphereGeometry(1, 24, 16);
+const hill1 = new THREE.Mesh(hill1Geometry, hillMaterial);
+
+hill1.scale.set(18, 7, 10);
+hill1.position.set(-30, 3, -35);
+
+// 追加
+hill1.userData.editable = true;
+editableObjects.push(hill1);
+
+
+scene.add(hill1);
+
+// Hill 2
+const hill2Geometry = new THREE.SphereGeometry(1, 24, 16);
+const hill2 = new THREE.Mesh(hill2Geometry, hillMaterial);
+
+hill2.scale.set(15, 6, 12);
+hill2.position.set(5, 2, -42);
+
+// 追加
+hill2.userData.editable = true;
+editableObjects.push(hill2);
+
+scene.add(hill2);
+
+
+// Hill 3
+const hill3Geometry = new THREE.SphereGeometry(1, 24, 16);
+const hill3 = new THREE.Mesh(hill3Geometry, hillMaterial);
+
+hill3.scale.set(20, 8, 12);
+hill3.position.set(35, 4, -32);
+
+// 追加
+hill3.userData.editable = true;
+editableObjects.push(hill3);
+
+scene.add(hill3);
+
+
+// ==============================
+// 山の作成
+// ==============================
+
+const mountainMaterial = new THREE.MeshStandardMaterial({
+    color: 0x668477,
+    roughness: 1
+});
+
+// Mountain 1
+const mountain1Geometry = new THREE.ConeGeometry(12, 22, 8);
+const mountain1 = new THREE.Mesh(
+    mountain1Geometry,
+    mountainMaterial
+);
+mountain1.position.set(-25, 11, -55);
+
+// 追加
+mountain1.userData.editable = true;
+editableObjects.push(mountain1);
+
+scene.add(mountain1);
+
+// Mountain 2
+const mountain2Geometry = new THREE.ConeGeometry(16, 28, 8);
+const mountain2 = new THREE.Mesh(
+    mountain2Geometry,
+    mountainMaterial
+);
+mountain2.position.set(10, 14, -60);
+
+// 追加
+mountain2.userData.editable = true;
+editableObjects.push(mountain2);
+
+scene.add(mountain2);
+
+
+// ==============================
+// 遠くの山並み
+// ==============================
+
+const farMountainMaterial = new THREE.MeshStandardMaterial({
+    color: 0x9bb9b0,
+    roughness: 1
+});
+
+const farMountain1 = new THREE.Mesh(
+    new THREE.ConeGeometry(25, 30, 8),
+    farMountainMaterial
+);
+
+farMountain1.position.set(-35, 12, -90);
+
+// 追加
+farMountain1.userData.editable = true;
+editableObjects.push(farMountain1);
+
+scene.add(farMountain1);
+
+const farMountain2 = new THREE.Mesh(
+    new THREE.ConeGeometry(30, 35, 8),
+    farMountainMaterial
+);
+
+farMountain2.position.set(20, 14, -95);
+
+// 追加
+farMountain2.userData.editable = true;
+editableObjects.push(farMountain2);
+
+scene.add(farMountain2);
+
+
+
+// ==============================
+// 木の作成
+// ==============================
+
+// Tree group
+function createTree(x, z, size) {
+
+    const tree = new THREE.Group();
+
+    // Trunk（幹）
+    const trunkGeometry = new THREE.CylinderGeometry(
+        0.4, 0.6, 3, 8
+    );
+
+    const trunkMaterial = new THREE.MeshStandardMaterial({
+        color: 0x79502b
+    });
+
+    const trunk = new THREE.Mesh(
+        trunkGeometry,
+        trunkMaterial
+    );
+
+    trunk.position.y = 1.5;
+    tree.add(trunk);
+
+    // Leaves（葉）
+    const leavesGeometry = new THREE.ConeGeometry(
+        2, 5, 8
+    );
+
+    const leavesMaterial = new THREE.MeshStandardMaterial({
+        color: 0x287a38
+    });
+
+    const leaves = new THREE.Mesh(
+        leavesGeometry,
+        leavesMaterial
+    );
+
+    leaves.position.y = 5;
+    tree.add(leaves);
+
+// Tree position and size
+tree.position.set(x, -1.7, z);
+tree.scale.set(size, size, size);
+
+// 追加
+tree.userData.editable = true;
+editableObjects.push(tree);
+
+scene.add(tree);
+}
+
+// ==============================
+// 線路周辺に木を配置
+// ==============================
+
+createTree(-18, -18, 1.5);
+createTree(-25, 5, 1.2);
+createTree(22, -20, 1.5);
+createTree(28, 10, 1.3);
+createTree(-35, 25, 1.8);
+createTree(35, 30, 1.6);
+
 
 
  // ==============================
