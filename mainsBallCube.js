@@ -44,6 +44,152 @@ scene.add(light);
 scene.add(new THREE.AxesHelper(5));
 
 
+// ==============================
+// River（川）の作成
+// ==============================
+
+// 川の形状
+const riverShape = new THREE.Shape();
+
+riverShape.moveTo(-50, 10);
+
+riverShape.bezierCurveTo(
+    -30, 20, -20, 0, -5, 5
+);
+
+riverShape.bezierCurveTo(
+    10, 10, 20, 25, 35, 15
+);
+
+riverShape.bezierCurveTo(
+    45, 10, 50, 5, 55, 5
+);
+
+riverShape.lineTo(55, -3);
+
+riverShape.bezierCurveTo(
+    35, 0, 20, 15, 5, -2
+);
+
+riverShape.bezierCurveTo(
+    -10, -15, -25, -8, -50, 2
+);
+
+riverShape.closePath();
+
+// 川のジオメトリ
+const riverGeometry = new THREE.ShapeGeometry(riverShape);
+
+// 川のマテリアル
+const riverMaterial = new THREE.MeshStandardMaterial({
+    color: 0x45b9e8,
+    roughness: 0.3,
+    side: THREE.DoubleSide
+});
+
+// 川のメッシュ
+const river = new THREE.Mesh(
+    riverGeometry,
+    riverMaterial
+);
+
+// 川を水平に寝かせる
+river.rotation.x = -Math.PI / 2;
+
+// 草原より0.01上に配置
+river.position.y = -0.09;
+
+scene.add(river);
+
+
+
+// ==============================
+// Railway Bridge（鉄橋）の作成
+// ==============================
+
+// 鉄橋グループ
+const bridge = new THREE.Group();
+
+// 橋の床
+const deckGeometry = new THREE.BoxGeometry(16, 0.5, 5);
+
+const deckMaterial = new THREE.MeshStandardMaterial({
+    color: 0x795438
+});
+
+const deck = new THREE.Mesh(deckGeometry, deckMaterial);
+
+// レールの高さに合わせる
+deck.position.y = 0.01;
+
+bridge.add(deck);
+
+
+// ==============================
+// 橋の両側の柵
+// ==============================
+
+const railGeometry = new THREE.BoxGeometry(16, 0.8, 0.3);
+
+const bridgeRailMaterial = new THREE.MeshStandardMaterial({
+    color: 0x573923
+});
+const rail1 = new THREE.Mesh(
+    railGeometry,
+    bridgeRailMaterial
+);
+
+rail1.position.set(0, 0.49, -2.3);
+bridge.add(rail1);
+
+const rail2 = new THREE.Mesh(
+    railGeometry,
+    bridgeRailMaterial
+);
+
+rail2.position.set(0, 0.49, 2.3);
+bridge.add(rail2);
+// ==============================
+// 橋脚
+// ==============================
+
+const pillarGeometry = new THREE.BoxGeometry(0.8, 2, 0.8);
+
+const pillarMaterial = new THREE.MeshStandardMaterial({
+    color: 0x8b8174
+});
+
+for (let x = -6; x <= 6; x += 12) {
+
+    for (let z = -1.5; z <= 1.5; z += 3) {
+
+        const pillar = new THREE.Mesh(
+            pillarGeometry,
+            pillarMaterial
+        );
+
+        pillar.position.set(x, -1.1, z);
+
+        bridge.add(pillar);
+    }
+}
+
+// ==============================
+// 鉄橋の配置
+// ==============================
+
+// 円形レールの右側に向ける
+bridge.rotation.y = Math.PI / 1.5;
+
+// 川を跨ぐ位置に配置
+bridge.position.set(6, -0.1,-5);
+
+// 鉄橋を移動可能にする
+bridge.userData.editable = true;
+editableObjects.push(bridge);
+
+scene.add(bridge);
+
 
 // ==============================
 // 円形レールの作成
